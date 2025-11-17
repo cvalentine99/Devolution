@@ -1,0 +1,55 @@
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.file-input {
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  padding: 1rem;
+  border-radius: 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 120px;
+  color: #9aa4c4;
+  cursor: pointer;
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.file-input input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-form button.primary {
+  background: linear-gradient(120deg, #6366f1, #8b5cf6);
+  border: none;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+}
+
+.upload-form button.primary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.status {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.status.success {
+  color: #7dd3fc;
+}
+
+.status.error {
+  color: #fca5a5;
+}
