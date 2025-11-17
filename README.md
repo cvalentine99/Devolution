@@ -59,6 +59,11 @@ The system leverages a "GPU-to-GPU" pipeline:
 - 20-40x speedup over CPU-based processing
 - All operations use float32/complex64
 
+### 5. USDR Tooling Integration
+- HTTP adapter around `usdr-dm-create` to manage capture manifests from the UI
+- Configurable timeout via `USDR_TOOL_TIMEOUT`
+- Asynchronous `/api/sdr/record` endpoint that offloads SDR capture jobs to Celery and returns a job ID immediately
+
 ## 📁 Project Structure
 
 ```
@@ -169,6 +174,10 @@ I/Q File (Disk) →
             WebSocket →
               Deck.gl (Client GPU)
 ```
+
+### Tool Adapters
+- `POST /api/tools/usdr-dm-create` wraps the CLI described in the [WSRD docs](https://docs.wsdr.io/software/usdr_dm_create.html) so front-end operators can create dataset manifests remotely.
+- `POST /api/sdr/record` validates `sample_rate` and `duration_blocks`, then delegates execution of `usdr-dm-create` to Celery (`record_sdr_signal`). Poll `/api/jobs/{job_id}` to retrieve completion state and the path to the generated capture file.
 
 ### Library Equivalence
 | Task | CPU Library | GPU Library |
