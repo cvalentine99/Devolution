@@ -9,9 +9,58 @@ import cupy  # GPU-accelerated NumPy
 import cupyx.scipy.signal  # GPU-accelerated SciPy Signal
 import redis
 import os
+import subprocess
+
+# Directory used to persist SDR recordings triggered from the API
+RECORDING_DIR = os.environ.get('SDR_RECORDING_DIR', '/opt/sdr-app/recordings')
+os.makedirs(RECORDING_DIR, exist_ok=True)
 
 # Connect to Redis for publishing results
 redis_client = redis.Redis()
+
+
+@app.task(bind=True)
+def record_sdr_signal(self, sample_rate, duration_blocks, rx_filename_base, device_params=None):
+    """Invoke the usdr capture tool asynchronously via Celery."""
+
+    job_id = self.request.id
+    output_file = os.path.join(RECORDING_DIR, f"{rx_filename_base}_{job_id}.dat")
+
+    command = [
+        'usdr-dm-create',
+        '-f', output_file,
+        '-r', str(sample_rate),
+        '-c', str(duration_blocks),
+        '-F', 'cf32'
+    ]
+
+    if device_params:
+        command.extend(['-D', device_params])
+
+    try:
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            check=True
+        )
+
+        return {
+            "status": "SUCCESS",
+            "file_path": output_file,
+            "stdout": result.stdout,
+            "stderr": result.stderr,
+            "command": ' '.join(command)
+        }
+
+    except subprocess.CalledProcessError as exc:
+        error_details = exc.stderr or str(exc)
+        self.update_state(state='FAILURE', meta={'exc': error_details})
+        raise
+    except FileNotFoundError:
+        error_msg = "usdr-dm-create command not found. Ensure usdr-tools is installed."
+        self.update_state(state='FAILURE', meta={'exc': error_msg})
+        raise FileNotFoundError(error_msg)
 
 @app.task(bind=True)
 def process_sdr_file(self, filepath):
