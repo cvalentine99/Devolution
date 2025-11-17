@@ -1,0 +1,97 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node.js / React
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+
+# React build
+frontend/build/
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Testing
+coverage/
+.nyc_output
+*.coverage
+.hypothesis/
+.pytest_cache/
+
+# Logs
+*.log
+logs/
+*.pid
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Data files
+*.iq
+*.dat
+*.bin
+uploads/
+*.h5
+*.hdf5
+
+# CUDA
+*.cubin
+*.fatbin
+*.ptx
+
+# Models
+models/
+*.pt
+*.pth
+*.onnx
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# System files
+/run/
+/var/
+
+# Redis dumps
+dump.rdb
+
+# Documentation builds
+docs/_build/
+docs/.doctrees/

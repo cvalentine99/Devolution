@@ -1,0 +1,20 @@
+[Unit]
+Description=Gunicorn service for SDR web app
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/sdr-app
+Environment="PATH=/opt/sdr-app/venv/bin"
+ExecStart=/opt/sdr-app/venv/bin/gunicorn --workers 49 \
+          --worker-class sync \
+          --bind unix:/run/gunicorn.sock \
+          --timeout 300 \
+          app:app
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+[Unit]
+Description=Celery compute workers for SDR app
+After=network.target redis.service
+
+[Service]
+Type=forking
+User=ubuntu
+WorkingDirectory=/opt/sdr-app
+Environment="PATH=/opt/sdr-app/venv/bin"
+Environment="CUDA_VISIBLE_DEVICES=0"
+ExecStart=/opt/sdr-app/venv/bin/celery -A celery_app worker -P prefork -c 4 \
+          --loglevel=info \
+          --logfile=/var/log/celery/%n%I.log \
+          --pidfile=/var/run/celery/%n.pid
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

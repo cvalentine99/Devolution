@@ -1,0 +1,20 @@
+# Web Framework and API
+flask>=3.0.0
+gunicorn>=21.2.0
+
+# Asynchronous Task Queue
+celery>=5.3.0
+redis>=5.0.0
+
+# GPU-Accelerated Computing
+cupy-cuda12x>=12.0.0  # For CUDA 12.x
+numpy>=1.24.0
+
+# WebSocket Support
+websockets>=12.0
+
+# NVIDIA Triton Client
+tritonclient[http,grpc]>=2.40.0
+
+# Additional Utilities
+python-dotenv>=1.0.0
